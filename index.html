@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f2e9d7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#23261f" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="Uma carta, algumas palavras e mas sem piadas."
+    />
+
+    <title>Carta aberta</title>
+
+    <!-- Tipografia: manuscrita para o título, serifada para o poema. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Primavera em Canvas: pétalas, pólen e brilho gerados pelo JavaScript. -->
+    <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+
+    <main class="experience">
+      <!-- Primeira cena: envelope fechado. -->
+      <section
+        class="scene scene--envelope is-active"
+        id="envelopeScene"
+        aria-labelledby="envelopeMessage"
+      >
+        <button
+          class="envelope"
+          id="envelopeButton"
+          type="button"
+          aria-label="Abrir a carta"
+          aria-controls="letterScene"
+          aria-expanded="false"
+        >
+          <span class="envelope__paper-preview" aria-hidden="true">
+            <span class="envelope__preview-line"></span>
+            <span class="envelope__preview-line"></span>
+            <span class="envelope__preview-line"></span>
+          </span>
+
+          <span class="envelope__body" aria-hidden="true"></span>
+          <span
+            class="envelope__fold envelope__fold--left"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="envelope__fold envelope__fold--right"
+            aria-hidden="true"
+          ></span>
+          <span class="envelope__flap" aria-hidden="true"></span>
+          <span class="envelope__seal" aria-hidden="true">G</span>
+        </button>
+
+        <p class="envelope-message" id="envelopeMessage">
+          Uma carta, algumas palavras e mas sem piadas.
+        </p>
+        <p class="envelope-hint">toque no envelope para abrir</p>
+      </section>
+
+      <!-- Segunda cena: carta aberta. -->
+      <section
+        class="scene scene--letter"
+        id="letterScene"
+        aria-labelledby="letterTitle"
+        aria-hidden="true"
+        hidden
+      >
+        <article class="letter" id="letter">
+          <div class="letter__sprig" aria-hidden="true">
+            <svg
+              class="sprig"
+              viewBox="0 0 72 26"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M2 22C20 21 43 14 69 4"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="round"
+              />
+              <ellipse
+                cx="20"
+                cy="17"
+                rx="2.2"
+                ry="5"
+                transform="rotate(-58 20 17)"
+                fill="currentColor"
+                opacity=".55"
+              />
+              <ellipse
+                cx="34"
+                cy="13"
+                rx="2"
+                ry="4.5"
+                transform="rotate(-64 34 13)"
+                fill="currentColor"
+                opacity=".45"
+              />
+              <ellipse
+                cx="48"
+                cy="9"
+                rx="1.8"
+                ry="4"
+                transform="rotate(-68 48 9)"
+                fill="currentColor"
+                opacity=".4"
+              />
+              <ellipse
+                cx="27"
+                cy="20"
+                rx="1.8"
+                ry="4"
+                transform="rotate(52 27 20)"
+                fill="currentColor"
+                opacity=".4"
+              />
+              <ellipse
+                cx="41"
+                cy="16"
+                rx="1.6"
+                ry="3.6"
+                transform="rotate(48 41 16)"
+                fill="currentColor"
+                opacity=".35"
+              />
+              <g class="sprig__bloom">
+                <circle cx="61" cy="7" r="2.2" />
+                <circle cx="65.5" cy="5" r="1.7" />
+              </g>
+            </svg>
+          </div>
+
+          <header class="letter__header">
+            <h1 class="letter__title" id="letterTitle" tabindex="-1">
+              Carta aberta
+            </h1>
+          </header>
+
+          <div class="letter__rule" aria-hidden="true"></div>
+
+          <div class="poem" id="poem">
+            <p class="stanza">
+              <span class="verse"
+                >Nunca sei se é sério ou se está brincando,</span
+              >
+              <span class="verse"
+                >Se está zangada ou apenas uma birra passageira.</span
+              >
+              <span class="verse"
+                >Quais limites terei, se na dúvida sempre fiquei?</span
+              >
+              <span class="verse"
+                >Por isso, hoje escrevo esta carta aberta para ti.</span
+              >
+            </p>
+
+            <p class="stanza stanza--pause">
+              <span class="verse">Em forma de poema, terminarei:</span>
+            </p>
+
+            <p class="stanza">
+              <span class="verse"
+                >Gosto da tua companhia, de ficar com você,</span
+              >
+              <span class="verse"
+                >Da sonoridade da tua voz, que não me repele, mas me
+                atrai.</span
+              >
+              <span class="verse">Tudo é simples, ou assim aparenta ser.</span>
+              <span class="verse"
+                >Pode ser apenas uma brisa leve e passageira,</span
+              >
+              <span class="verse">Mas é justamente isso que quero ter.</span>
+            </p>
+
+            <p class="stanza stanza--final">
+              <span class="verse">De complicações já basta,</span>
+              <span class="verse verse--final"
+                >Então, seja a primavera que sempre quis ter.</span
+              >
+            </p>
+          </div>
+
+          <section
+            class="letter__closing"
+            id="closingNote"
+            aria-label="Assinatura e pós-escrito"
+          >
+            <p class="signature">Com apreço,</p>
+            <p class="signature signature--name">
+              At.te, <span>Gabriel Costa.</span>
+            </p>
+
+            <div class="postscript">
+              <p>
+                P.S.: Me desculpa pelo desfecho da conversa de ontem, cachaça e
+                libido alta. Acredito que você verá tudo isso na segunda-feira
+                (30/11/2026).
+              </p>
+            </div>
+          </section>
+
+          <div class="letter__sprig letter__sprig--bottom" aria-hidden="true">
+            <svg
+              class="sprig"
+              viewBox="0 0 72 26"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M3 4C22 5 44 12 69 22"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="round"
+              />
+              <ellipse
+                cx="20"
+                cy="9"
+                rx="2"
+                ry="4.5"
+                transform="rotate(56 20 9)"
+                fill="currentColor"
+                opacity=".45"
+              />
+              <ellipse
+                cx="35"
+                cy="14"
+                rx="1.8"
+                ry="4"
+                transform="rotate(62 35 14)"
+                fill="currentColor"
+                opacity=".38"
+              />
+              <ellipse
+                cx="50"
+                cy="19"
+                rx="1.6"
+                ry="3.6"
+                transform="rotate(66 50 19)"
+                fill="currentColor"
+                opacity=".33"
+              />
+              <g class="sprig__bloom">
+                <circle cx="61" cy="20" r="1.9" />
+                <circle cx="65" cy="22" r="1.5" />
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <button class="reset-button" id="resetButton" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M4 9a8 8 0 1 1-.3 5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M4 4v5h5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Fechar carta
+        </button>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
